@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  agy-api:
+    build: .
+    container_name: agy-openai-proxy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app
+      - agy-data:/root/.gemini
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+volumes:
+  agy-data:
